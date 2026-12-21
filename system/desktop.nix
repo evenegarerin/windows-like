@@ -109,7 +109,6 @@ in
     kdePackages.plasma-disks
     kdePackages.kdf
     onlyoffice-desktopeditors
-    windows10-icons
     klassy
     hunspellDicts.de_DE
     git

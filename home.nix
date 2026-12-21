@@ -95,8 +95,18 @@ in
               applicationsDisplayMode = "list";
               sortAlphabetically = true;
               compactDisplayStyle = true;
-              showButtonsFor = "power";
               showActionButtonCaptions = false;
+              # Power buttons like Windows 11: sleep, restart, shut down.
+              # Set as a real list: plasma-manager's showButtonsFor writes
+              # an escaped string that Plasma reads as broken action names.
+              settings.General = {
+                primaryActions = 2;
+                systemFavorites = [
+                  "suspend"
+                  "reboot"
+                  "shutdown"
+                ];
+              };
             };
           }
           {

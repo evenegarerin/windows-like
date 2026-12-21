@@ -4,6 +4,7 @@
     ./system/hardware.nix
     ./system/desktop.nix
     ./system/locale.nix
+    ./system/icons.nix
     ./system/users.nix
     ./system/vm.nix
   ];
