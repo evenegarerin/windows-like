@@ -1,15 +1,21 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 
+let
+  users = {
+    user = "User";
+    user2 = "User 2";
+  };
+in
 {
-  users.users.user = {
+  users.users = lib.mapAttrs (_: description: {
     isNormalUser = true;
-    description = "User";
+    inherit description;
     initialPassword = "password";
     extraGroups = [
       "networkmanager"
       "wheel"
     ];
-  };
+  }) users;
 
   home-manager = {
     useGlobalPkgs = true;
@@ -17,9 +23,9 @@
     extraSpecialArgs = { inherit inputs; };
     backupFileExtension = "backup";
 
-    users.user = {
+    users = lib.mapAttrs (_: _: {
       home.stateVersion = "26.11";
       imports = [ ../home.nix ];
-    };
+    }) users;
   };
 }

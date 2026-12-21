@@ -83,10 +83,22 @@ in
     panels = [
       {
         location = "bottom";
-        height = 44;
+        height = 48;
         floating = false;
         widgets = [
-          "org.kde.plasma.kickoff"
+          # Two expanding spacers center Start + taskbar icons, like Windows 11.
+          { panelSpacer.expanding = true; }
+          {
+            kickoff = {
+              icon = "start-here";
+              favoritesDisplayMode = "grid";
+              applicationsDisplayMode = "list";
+              sortAlphabetically = true;
+              compactDisplayStyle = true;
+              showButtonsFor = "power";
+              showActionButtonCaptions = false;
+            };
+          }
           {
             iconTasks = {
               launchers = [
@@ -95,11 +107,32 @@ in
                 "applications:org.kde.konsole.desktop"
                 "applications:systemsettings.desktop"
               ];
+              appearance = {
+                fill = false;
+                iconSpacing = "medium";
+                showTooltips = true;
+                highlightWindows = true;
+                indicateAudioStreams = true;
+              };
+              behavior = {
+                grouping.method = "byProgramName";
+                grouping.clickAction = "showTooltips";
+                minimizeActiveTaskOnClick = true;
+              };
             };
           }
-          "org.kde.plasma.marginsseparator"
+          { panelSpacer.expanding = true; }
           "org.kde.plasma.systemtray"
-          "org.kde.plasma.digitalclock"
+          {
+            digitalClock = {
+              date = {
+                enable = true;
+                format = "shortDate";
+                position = "belowTime";
+              };
+              time.showSeconds = "never";
+            };
+          }
           "org.kde.plasma.showdesktop"
         ];
       }

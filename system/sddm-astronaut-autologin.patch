@@ -1,0 +1,82 @@
+--- a/Components/Input.qml
++++ b/Components/Input.qml
+@@ -15,7 +15,36 @@
+     property ComboBox exposeSession: sessionSelect.exposeSession
+     property bool failed
+ 
++    // Log in without Enter: after a short pause in typing, try the password.
++    // Failed automatic attempts stay silent; Enter still works as usual.
++    property bool attemptInFlight: false
++    property bool attemptIsAuto: false
++    property bool manualPending: false
++    property string attemptedPassword: ""
++
++    function tryAutoLogin() {
++        if (attemptInFlight || username.text === "" || password.text === "")
++            return
++        if (password.text === attemptedPassword)
++            return
++        attemptIsAuto = true
++        startLogin()
++    }
++
+     function triggerLogin() {
++        autoLoginTimer.stop()
++        if (attemptInFlight) {
++            // Enter pressed while an automatic attempt runs: decide when it ends.
++            manualPending = true
++            return
++        }
++        attemptIsAuto = false
++        startLogin()
++    }
++
++    function startLogin() {
++        attemptInFlight = true
++        attemptedPassword = password.text
+         var typedUser = username.text
+         var targetUser = typedUser
+ 
+@@ -398,6 +427,7 @@
+                 radius: config.RoundCorners || 0
+             }
+             onAccepted: triggerLogin()
++            onTextChanged: autoLoginTimer.restart()
+             KeyNavigation.down: loginButton
+         }
+ 
+@@ -559,12 +589,34 @@
+         target: sddm
+         function onLoginSucceeded() {}
+         function onLoginFailed() {
++            attemptInFlight = false
++            if (manualPending) {
++                manualPending = false
++                attemptIsAuto = false
++                if (password.text !== attemptedPassword) {
++                    startLogin()
++                    return
++                }
++            }
++            if (attemptIsAuto) {
++                // Typed more while the attempt ran: try the new text.
++                if (password.text !== attemptedPassword)
++                    autoLoginTimer.restart()
++                return
++            }
+             failed = true
+             resetError.running ? resetError.stop() && resetError.start() : resetError.start()
+         }
+     }
+ 
+     Timer {
++        id: autoLoginTimer
++        interval: 400
++        running: false
++        onTriggered: tryAutoLogin()
++    }
++
++    Timer {
+         id: resetError
+         interval: 2000
+         onTriggered: failed = false
