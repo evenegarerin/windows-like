@@ -5,6 +5,7 @@
     ./system/desktop.nix
     ./system/locale.nix
     ./system/icons.nix
+    ./system/firefox.nix
     ./system/users.nix
     ./system/vm.nix
   ];

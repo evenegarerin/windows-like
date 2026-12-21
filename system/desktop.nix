@@ -116,20 +116,6 @@ in
     sddm-astronaut
   ];
 
-  programs.firefox = {
-    enable = true;
-    languagePacks = [
-      "de"
-      "en-US"
-    ];
-    preferencesStatus = "default";
-    preferences = {
-      "intl.locale.requested" = "";
-      "intl.regional_prefs.use_os_locales" = true;
-      "spellchecker.dictionary_path" = "${pkgs.hunspellDicts.de_DE}/share/hunspell";
-    };
-  };
-
   programs.partition-manager.enable = true;
   programs.kdeconnect.enable = true;
 
